@@ -1,0 +1,150 @@
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Tailwind lit la palette d'Astaffort : les gris « stone » sont teintés de bleu nuit, le rouge ne sert qu'aux erreurs */
+@theme inline {
+  --font-sans: var(--police-texte), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--police-chiffres), ui-monospace, monospace;
+  --font-heading: var(--police-titre), sans-serif;
+
+  --color-stone-50: #e9e9f4;
+  --color-stone-100: #dfdfee;
+  --color-stone-200: #cecde0;
+  --color-stone-300: #c4c3d6;
+  --color-stone-400: #85839f;
+  --color-stone-500: #5a5876;
+  --color-stone-600: #46445e;
+  --color-stone-700: #3f3d5c;
+  --color-stone-800: #2a2850;
+  --color-stone-900: #17152e;
+  --color-stone-950: #0f0e24;
+  --color-nuit: #1a1744;
+  --color-bleu: #2f2a6b;
+  --color-jaune: #f2c81f;
+  --color-jaune-clair: #ffdb45;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --nuit: #1a1744;
+  --bleu: #2f2a6b;
+  --brume: #f3f3f9;
+  --papier: #fffdf8;
+  --blanc: #ffffff;
+  --encre: #17152e;
+  --gris: #55536e;
+  --bordure: #dcdbe8;
+  --bordure-champ: #86849f;
+  --jaune: #f2c81f;
+  --erreur: #b3261e;
+
+  /* jetons lus par les composants de la candidature et de l'administration */
+  --background: #f6f6fb;
+  --foreground: #17152e;
+  --card: #ffffff;
+  --card-foreground: #17152e;
+  --popover: #ffffff;
+  --popover-foreground: #17152e;
+  --primary: #2f2a6b;
+  --primary-foreground: #ffffff;
+  --secondary: #ececf5;
+  --secondary-foreground: #17152e;
+  --muted: #ececf5;
+  --muted-foreground: #55536e;
+  --accent: #ececf5;
+  --accent-foreground: #17152e;
+  --destructive: #b3261e;
+  --border: #dcdbe8;
+  --input: #dcdbe8;
+  --ring: #2f2a6b;
+  --radius: 0.625rem;
+  --fond-candidature: #e9e9f4;
+}
+
+
+@layer base {
+  body { overflow-x: clip; margin: 0; font: 400 1rem/1.6 var(--police-texte), sans-serif; color: var(--encre); background: var(--brume); }
+  /* titres et paragraphes de l'accueil seulement : les pages en Tailwind (candidature, blog, administration) gardent la remise à zéro */
+  .accueil h1, .accueil h2, .accueil h3 { font-family: var(--police-titre), sans-serif; font-weight: 700; line-height: 1.1; margin: 0 0 16px; text-wrap: balance; }
+  .accueil h1 { font-size: clamp(2.5rem, 6vw, 4rem); }
+  .accueil h2 { font-size: clamp(2rem, 4vw, 2.5rem); }
+  .accueil h3 { font-size: 1.5rem; }
+  .accueil p { margin: 0 0 16px; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--jaune); outline-offset: 2px; }
+  input:focus-visible, textarea:focus-visible { outline-color: var(--bleu); }
+
+}
+
+.conteneur { width: min(1120px, 100% - 48px); margin-inline: auto; }
+.etroit { max-width: 720px; }
+.section { padding-block: clamp(56px, 8vw, 96px); }
+.chapeau { font-size: 1.125rem; color: var(--gris); max-width: 56ch; margin-bottom: 40px; }
+.note { font-size: 0.875rem; color: var(--gris); margin-top: 24px; }
+
+.bouton { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border: 0; border-radius: 999px; background: var(--jaune); color: var(--nuit); font: 600 1rem var(--police-texte), sans-serif; text-decoration: none; cursor: pointer; transition: background-color 150ms ease, transform 150ms ease; }
+.bouton:hover { background: #ffdb45; }
+.bouton:disabled { opacity: 0.7; cursor: wait; }
+
+@media (hover: hover) { .bouton:hover:not(:disabled) { transform: translateY(-2px); } }
+.bouton:active:not(:disabled) { transform: scale(0.97); }
+
+/* apparition au défilement : l'élément monte et s'affiche en entrant dans l'écran (voir Apparitions.tsx) */
+.js .apparait { opacity: 0; transform: translate(var(--dx, 0), var(--dy, 48px)) scale(var(--echelle, 1)); transition: opacity 800ms ease-out, transform 900ms cubic-bezier(0.22, 1, 0.36, 1); transition-delay: var(--delai, 0ms); }
+.js .apparait.visible { opacity: 1; transform: none; }
+/* la ligne du parcours se trace de haut en bas */
+.js .trace::before { transform: scaleY(0); transform-origin: top; transition: transform 2200ms cubic-bezier(0.45, 0, 0.2, 1); }
+.js .trace.visible::before { transform: none; }
+/* mouvement réduit : on garde le fondu, sans déplacement */
+@media (prefers-reduced-motion: reduce) {
+  .js .apparait { transform: none; transition: opacity 500ms ease-out; }
+  .js .trace::before { transform: none; transition: none; }
+}
+
+/* Candidature : fond teinté (les panneaux blancs ressortent, moins d'éblouissement) et police de lecture plus ouverte */
+.cand { background-color: var(--fond-candidature); }
+.cand, .admin { font-family: var(--police-lecture), ui-sans-serif, system-ui, sans-serif; }
+
+/* Candidature : champs, entrée de page */
+.cand [data-slot="input"],
+.cand [data-slot="textarea"] { background-color: #fff; border-color: rgb(23 21 46 / 0.2); border-radius: 10px; font-size: 15px; }
+.cand [data-slot="input"] { height: 44px; padding-inline: 12px; }
+.cand [data-slot="textarea"] { padding: 12px; }
+.cand [data-slot="input"]:focus-visible,
+.cand [data-slot="textarea"]:focus-visible { border-color: var(--nuit); box-shadow: 0 0 0 3px rgb(47 42 107 / 0.2); outline: none; }
+.cand [data-slot="input"].border-destructive,
+.cand [data-slot="textarea"].border-destructive { border-color: var(--erreur); }
+
+@keyframes cand-in { from { opacity: 0; transform: translateY(8px); } }
+.cand-in { animation: cand-in 320ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+@media (prefers-reduced-motion: reduce) { .cand-in { animation: none; } }

@@ -1,0 +1,31 @@
+.fond { background: var(--brume); }
+
+/* ligne verticale au centre, les repères posés dessus */
+.parcours { position: relative; list-style: none; margin: 0; padding: 0; display: grid; gap: 72px; }
+.parcours::before { content: ""; position: absolute; top: 24px; bottom: 24px; left: 50%; width: 3px; margin-left: -1.5px; background: var(--bordure-champ); opacity: 0.5; }
+
+.etape { display: grid; grid-template-columns: 1fr 56px 1fr; align-items: center; }
+.texte { --dx: -80px; --dy: 0px; grid-column: 1; grid-row: 1; padding-right: 40px; }
+.repere { --echelle: 0.3; --dy: 0px; grid-column: 2; grid-row: 1; justify-self: center; z-index: 1; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--bleu); color: var(--blanc); font-family: var(--police-titre); font-weight: 800; font-size: 1.5rem; box-shadow: 0 0 0 6px var(--brume); }
+.arrivee { background: var(--jaune); color: var(--nuit); }
+.etape:first-child .repere { width: 20px; height: 20px; background: var(--bleu); }
+.photo { --dx: 80px; --dy: 0px; grid-column: 3; grid-row: 1; position: relative; aspect-ratio: 4 / 3; border-radius: 16px; overflow: hidden; box-shadow: 0 8px 24px rgb(0 0 0 / 0.12); }
+.photo img { object-fit: cover; }
+.inverse .texte { --dx: 80px; grid-column: 3; padding: 0 0 0 40px; }
+.inverse .photo { --dx: -80px; grid-column: 1; }
+
+.etiquette { color: var(--bleu); font-weight: 600; }
+.quand { margin-left: 12px; color: var(--gris); }
+.texte h3 { margin-top: 8px; font-size: 2rem; color: var(--bleu); }
+.texte ul { list-style: circle; margin: 0 0 8px; padding-left: 20px; display: grid; gap: 8px; }
+.lien { margin-top: 12px; }
+
+@media (max-width: 800px) {
+  .texte, .photo, .inverse .texte, .inverse .photo { --dx: 0px; --dy: 48px; }
+  .parcours::before { left: 24px; }
+  .etape { grid-template-columns: 48px 1fr; align-items: start; row-gap: 16px; }
+  .repere { grid-column: 1; grid-row: 1 / 3; align-self: start; justify-self: start; }
+  .texte, .inverse .texte { grid-column: 2; grid-row: 1; padding: 0; }
+  .photo, .inverse .photo { grid-column: 2; grid-row: 2; }
+  .etape:first-child .repere { margin: 14px; }
+}

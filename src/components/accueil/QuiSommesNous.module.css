@@ -1,0 +1,25 @@
+.haut { background: var(--blanc); }
+.grille { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(32px, 7vw, 96px); align-items: center; }
+.intro { color: var(--gris); font-size: 1.125rem; max-width: 48ch; margin-bottom: 40px; }
+.photo { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 40% 40%; border-radius: 16px; }
+
+/* chiffres clés : deux colonnes séparées par des filets, sans carte ni pastille */
+.chiffres { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; margin: 0; }
+.chiffres > div { padding: 24px 0 28px; border-top: 1px solid var(--bordure); }
+.chiffres dt { font: 700 clamp(2.5rem, 5vw, 3.5rem) / 1 var(--police-titre), sans-serif; color: var(--bleu); margin-bottom: 8px; }
+.chiffres dd { margin: 0; color: var(--gris); }
+.cycles { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.cycles li { padding: 2px 10px; border-radius: 999px; border: 1px solid var(--bordure-champ); color: var(--bleu); font-size: 0.875rem; font-weight: 600; }
+
+/* les trois modules, dans la même section, sous la photo et les chiffres */
+.modules { margin-top: clamp(40px, 6vw, 72px); padding-top: 32px; border-top: 1px solid var(--bordure); }
+.modules p { margin: 0 0 16px; color: var(--gris); font-weight: 600; }
+.modules ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 16px 48px; }
+.modules li { font: 800 clamp(2rem, 5vw, 4rem) / 1 var(--police-titre), sans-serif; font-style: italic; text-transform: uppercase; color: var(--bleu); }
+
+@media (max-width: 900px) {
+  .grille { grid-template-columns: 1fr; }
+  .photo { aspect-ratio: 4 / 3; }
+  .modules ul { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) { .chiffres { grid-template-columns: 1fr; } }

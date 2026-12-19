@@ -1,0 +1,17 @@
+.fond { background: var(--blanc); }
+.centre { text-align: center; }
+.centre :global(.chapeau) { margin-inline: auto; }
+.liste { margin-inline: auto; text-align: left; max-width: 820px; margin-top: 32px; border-top: 1px solid var(--bordure); }
+.question { border-bottom: 1px solid var(--bordure); }
+.question summary { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 64px; padding-block: 12px; font-weight: 600; font-size: 1.125rem; color: var(--bleu); cursor: pointer; list-style: none; }
+.question summary::-webkit-details-marker { display: none; }
+.question summary::after { content: "+"; flex: none; font-size: 1.75rem; font-weight: 400; line-height: 1; transition: transform 200ms ease; }
+.question[open] summary::after { transform: rotate(45deg); }
+.question summary:focus-visible { outline: 3px solid var(--jaune); outline-offset: 2px; }
+.question p { margin: 0 0 24px; max-width: 64ch; }
+@supports (interpolate-size: allow-keywords) {
+  .question { interpolate-size: allow-keywords; }
+  .question::details-content { block-size: 0; overflow: hidden; transition: block-size 300ms ease, content-visibility 300ms allow-discrete; }
+  .question[open]::details-content { block-size: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .question summary::after { transition: none; } }

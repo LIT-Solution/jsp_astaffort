@@ -1,0 +1,10 @@
+.pied { background: var(--nuit); color: var(--blanc); padding-block: 48px; }
+.grille { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 32px; }
+.grille p { margin: 0; }
+.marque { display: flex; align-items: center; gap: 16px; }
+.liens { display: flex; flex-wrap: wrap; gap: 24px; }
+.liens a { text-decoration: none; padding-block: 12px; }
+.liens a:hover { text-decoration: underline; text-underline-offset: 6px; }
+.bas { display: flex; justify-content: flex-end; margin-top: 16px; }
+.discret { font-size: 0.8125rem; color: rgb(255 255 255 / 0.45); text-decoration: none; padding: 8px 0; }
+.discret:hover { color: var(--blanc); text-decoration: underline; text-underline-offset: 4px; }
