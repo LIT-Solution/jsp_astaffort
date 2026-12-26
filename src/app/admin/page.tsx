@@ -65,7 +65,7 @@ export default function AdminLoginPage() {
             <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-bleu">
               <Flame className="h-7 w-7 text-white" />
             </div>
-            <h1 className="mt-6 font-heading text-2xl font-bold uppercase tracking-wide">
+            <h1 className="mt-6 font-heading text-2xl font-semibold">
               Espace réservé
             </h1>
             <p className="mt-2 text-sm text-muted-foreground">
@@ -111,7 +111,7 @@ export default function AdminLoginPage() {
           )}>
             <ShieldCheck className="h-7 w-7 text-white" />
           </div>
-          <h1 className="mt-6 font-heading text-2xl font-bold uppercase tracking-wide">
+          <h1 className="mt-6 font-heading text-2xl font-semibold">
             Administration
           </h1>
           <p className="mt-2 text-sm text-muted-foreground">

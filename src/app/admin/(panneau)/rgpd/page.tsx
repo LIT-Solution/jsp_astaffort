@@ -5,13 +5,9 @@ import { useRouter } from "next/navigation";
 import { supabase, getUserRole } from "@/lib/supabase";
 import { jsPDF } from "jspdf";
 import {
-  Flame,
-  LogOut,
-  FileText,
   Download,
   Shield,
   Users,
-  ArrowLeft,
   Mail,
   CheckCircle2,
 } from "lucide-react";
@@ -238,59 +234,9 @@ export default function AdminRGPDPage() {
     });
   }, [router, fetchStats]);
 
-  const handleLogout = async () => {
-    await supabase.auth.signOut();
-    router.push("/admin");
-  };
-
   return (
-    <div className="min-h-screen bg-muted/30">
-      <header className="sticky top-0 z-40 border-b bg-background">
-        <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-4 sm:px-6">
-          <div className="flex items-center gap-3">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-bleu">
-              <Flame className="h-4 w-4 text-white" />
-            </div>
-            <div>
-              <p className="text-sm font-bold leading-tight">JSP Astaffort</p>
-              <p className="text-[11px] text-muted-foreground">Administration</p>
-            </div>
-          </div>
-          <div className="flex items-center gap-2">
-            <button
-              onClick={() => router.push("/admin/candidatures")}
-              className="inline-flex items-center gap-2 rounded-lg px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-            >
-              <Users className="h-3.5 w-3.5" />
-              Candidatures
-            </button>
-            <button
-              onClick={() => router.push("/admin/blog")}
-              className="inline-flex items-center gap-2 rounded-lg px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-            >
-              <FileText className="h-3.5 w-3.5" />
-              Blog
-            </button>
-            <button
-              onClick={handleLogout}
-              className="inline-flex items-center gap-2 rounded-lg px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-            >
-              <LogOut className="h-3.5 w-3.5" />
-              Déconnexion
-            </button>
-          </div>
-        </div>
-      </header>
-
-      <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
-        <button
-          onClick={() => router.push("/admin/candidatures")}
-          className="group mb-6 inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
-        >
-          <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-0.5" />
-          Retour aux candidatures
-        </button>
-
+    <div>
+      <div className="mx-auto max-w-5xl px-4 py-8 sm:px-8">
         <div className="flex items-start justify-between">
           <div>
             <div className="flex items-center gap-3">
@@ -298,7 +244,7 @@ export default function AdminRGPDPage() {
                 <Shield className="h-5 w-5 text-primary" />
               </div>
               <div>
-                <h1 className="font-heading text-2xl font-bold uppercase tracking-wide sm:text-3xl">
+                <h1 className="font-heading text-2xl font-semibold sm:text-3xl">
                   Registre RGPD
                 </h1>
                 <p className="text-sm text-muted-foreground">

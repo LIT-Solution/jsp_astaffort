@@ -5,8 +5,6 @@ import { useRouter } from "next/navigation";
 import { supabase, getUserRole } from "@/lib/supabase";
 import { generateCandidaturePDF } from "@/lib/generate-pdf";
 import {
-  Flame,
-  LogOut,
   Search,
   ChevronDown,
   User,
@@ -26,13 +24,6 @@ import {
   RefreshCw,
   Download,
   Timer,
-  Settings,
-  CalendarDays,
-  Power,
-  Bell,
-  Send,
-  Trash2,
-  Shield,
 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
@@ -423,11 +414,6 @@ function CandidatureDetail({
   );
 }
 
-interface SiteConfig {
-  candidatures_ouvertes: boolean;
-  date_reouverture: string | null;
-}
-
 export default function AdminCandidaturesPage() {
   const router = useRouter();
   const [candidatures, setCandidatures] = useState<CandidatureRow[]>([]);
@@ -435,75 +421,6 @@ export default function AdminCandidaturesPage() {
   const [search, setSearch] = useState("");
   const [filterStatus, setFilterStatus] = useState<CandidatureStatus | "all">("all");
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  const [config, setConfig] = useState<SiteConfig>({ candidatures_ouvertes: true, date_reouverture: null });
-  const [configLoading, setConfigLoading] = useState(false);
-  const [showConfig, setShowConfig] = useState(false);
-  const [dateInput, setDateInput] = useState("");
-  const [subscribers, setSubscribers] = useState<{ id: string; email: string; created_at: string }[]>([]);
-  const [subscribersLoading, setSubscribersLoading] = useState(false);
-  const [sendingNewsletter, setSendingNewsletter] = useState(false);
-  const [newsletterStatus, setNewsletterStatus] = useState<"" | "success" | "error">("");
-
-  const fetchConfig = useCallback(async () => {
-    const { data } = await supabase
-      .from("site_config")
-      .select("candidatures_ouvertes, date_reouverture")
-      .eq("id", 1)
-      .single();
-    if (data) {
-      setConfig(data as SiteConfig);
-      setDateInput(data.date_reouverture ? data.date_reouverture.slice(0, 10) : "");
-    }
-  }, []);
-
-  const fetchSubscribers = useCallback(async () => {
-    setSubscribersLoading(true);
-    const { data } = await supabase
-      .from("newsletter_subscribers")
-      .select("id, email, created_at")
-      .order("created_at", { ascending: false });
-    if (data) setSubscribers(data);
-    setSubscribersLoading(false);
-  }, []);
-
-  const deleteSubscriber = async (id: string) => {
-    await supabase.from("newsletter_subscribers").delete().eq("id", id);
-    setSubscribers((prev) => prev.filter((s) => s.id !== id));
-  };
-
-  const sendNotification = async () => {
-    if (subscribers.length === 0) return;
-    setSendingNewsletter(true);
-    setNewsletterStatus("");
-    try {
-      const { data: { session } } = await supabase.auth.getSession();
-      const res = await fetch("/api/newsletter/send", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${session?.access_token || ""}`,
-        },
-        body: JSON.stringify({ emails: subscribers.map((s) => s.email) }),
-      });
-      if (!res.ok) throw new Error();
-      setNewsletterStatus("success");
-    } catch {
-      setNewsletterStatus("error");
-    } finally {
-      setSendingNewsletter(false);
-    }
-  };
-
-  const updateConfig = async (updates: Partial<SiteConfig>) => {
-    setConfigLoading(true);
-    const newConfig = { ...config, ...updates };
-    const { error } = await supabase
-      .from("site_config")
-      .update(updates)
-      .eq("id", 1);
-    if (!error) setConfig(newConfig);
-    setConfigLoading(false);
-  };
 
   const fetchCandidatures = useCallback(async () => {
     setLoading(true);
@@ -524,16 +441,9 @@ export default function AdminCandidaturesPage() {
         router.replace("/admin");
       } else {
         fetchCandidatures();
-        fetchConfig();
-        fetchSubscribers();
       }
     });
-  }, [router, fetchCandidatures, fetchConfig]);
-
-  const handleLogout = async () => {
-    await supabase.auth.signOut();
-    router.push("/admin");
-  };
+  }, [router, fetchCandidatures]);
 
   const handleStatusChange = async (id: string, status: CandidatureStatus) => {
     const { error } = await supabase
@@ -568,65 +478,16 @@ export default function AdminCandidaturesPage() {
   };
 
   return (
-    <div className="min-h-screen bg-muted/30">
-      <header className="sticky top-0 z-40 border-b bg-background">
-        <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-4 sm:px-6">
-          <div className="flex items-center gap-3">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-bleu">
-              <Flame className="h-4 w-4 text-white" />
-            </div>
-            <div>
-              <p className="text-sm font-bold leading-tight">JSP Astaffort</p>
-              <p className="text-[11px] text-muted-foreground">Administration</p>
-            </div>
-          </div>
-          <div className="flex items-center gap-2">
-            <button
-              onClick={() => router.push("/admin/rgpd")}
-              className="inline-flex items-center gap-2 rounded-lg px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-            >
-              <Shield className="h-3.5 w-3.5" />
-              RGPD
-            </button>
-            <button
-              onClick={() => router.push("/admin/blog")}
-              className="inline-flex items-center gap-2 rounded-lg px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-            >
-              <FileText className="h-3.5 w-3.5" />
-              Blog
-            </button>
-            <button
-              onClick={handleLogout}
-              className="inline-flex items-center gap-2 rounded-lg px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-            >
-              <LogOut className="h-3.5 w-3.5" />
-              Déconnexion
-            </button>
-          </div>
-        </div>
-      </header>
-
-      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+    <div>
+      <div className="mx-auto max-w-6xl px-4 py-8 sm:px-8">
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="font-heading text-3xl font-bold uppercase tracking-wide">Candidatures</h1>
+            <h1 className="font-heading text-3xl font-semibold">Candidatures</h1>
             <p className="mt-1 text-sm text-muted-foreground">
               Saison {SAISON} — {counts.all} candidature{counts.all !== 1 ? "s" : ""} reçue{counts.all !== 1 ? "s" : ""}
             </p>
           </div>
           <div className="flex items-center gap-2">
-            <button
-              onClick={() => setShowConfig(!showConfig)}
-              className={cn(
-                "inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors",
-                showConfig
-                  ? "border-primary/30 bg-primary/5 text-primary"
-                  : "text-muted-foreground hover:bg-muted hover:text-foreground"
-              )}
-            >
-              <Settings className="h-3.5 w-3.5" />
-              Paramètres
-            </button>
             <button
               onClick={fetchCandidatures}
               disabled={loading}
@@ -638,178 +499,7 @@ export default function AdminCandidaturesPage() {
           </div>
         </div>
 
-        {showConfig && (
-          <div className="mt-6 rounded-xl border bg-card p-5">
-            <div className="flex items-center gap-2 text-sm font-bold">
-              <Power className="h-4 w-4 text-primary" />
-              Ouverture des candidatures
-            </div>
-            <p className="mt-1 text-xs text-muted-foreground">
-              Contrôlez l&apos;accès au formulaire de candidature pour les visiteurs.
-            </p>
-
-            <div className="mt-4 flex flex-col gap-4 sm:flex-row sm:items-end">
-              <div className="flex items-center gap-3">
-                <button
-                  onClick={() => updateConfig({ candidatures_ouvertes: !config.candidatures_ouvertes })}
-                  disabled={configLoading}
-                  className={cn(
-                    "relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full transition-colors disabled:opacity-50",
-                    config.candidatures_ouvertes ? "bg-green-500" : "bg-muted-foreground/30"
-                  )}
-                >
-                  <span
-                    className={cn(
-                      "inline-block h-5 w-5 rounded-full bg-white shadow-sm transition-transform",
-                      config.candidatures_ouvertes ? "translate-x-6" : "translate-x-1"
-                    )}
-                  />
-                </button>
-                <span className={cn(
-                  "text-sm font-semibold",
-                  config.candidatures_ouvertes ? "text-green-600" : "text-muted-foreground"
-                )}>
-                  {config.candidatures_ouvertes ? "Candidatures ouvertes" : "Candidatures fermées"}
-                </span>
-              </div>
-
-              {!config.candidatures_ouvertes && (
-                <div className="flex flex-1 items-end gap-3">
-                  <div className="flex-1 max-w-xs">
-                    <label className="text-xs font-medium text-muted-foreground">
-                      <CalendarDays className="mr-1 inline h-3 w-3" />
-                      Date de réouverture (optionnel)
-                    </label>
-                    <input
-                      type="date"
-                      value={dateInput}
-                      onChange={(e) => setDateInput(e.target.value)}
-                      className="mt-1 flex h-9 w-full rounded-lg border border-input bg-transparent px-3 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
-                    />
-                  </div>
-                  <button
-                    onClick={() => updateConfig({
-                      date_reouverture: dateInput ? new Date(dateInput).toISOString() : null,
-                    })}
-                    disabled={configLoading}
-                    className="flex h-9 items-center gap-1.5 rounded-lg bg-primary px-4 text-xs font-medium text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-50"
-                  >
-                    Enregistrer la date
-                  </button>
-                  {dateInput && (
-                    <button
-                      onClick={() => {
-                        setDateInput("");
-                        updateConfig({ date_reouverture: null });
-                      }}
-                      disabled={configLoading}
-                      className="flex h-9 items-center rounded-lg border px-3 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted disabled:opacity-50"
-                    >
-                      Retirer
-                    </button>
-                  )}
-                </div>
-              )}
-            </div>
-
-            {!config.candidatures_ouvertes && config.date_reouverture && (
-              <p className="mt-3 text-xs text-muted-foreground">
-                Les visiteurs verront un compte à rebours jusqu&apos;au{" "}
-                <span className="font-semibold text-foreground">
-                  {new Date(config.date_reouverture).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" })}
-                </span>
-              </p>
-            )}
-            {!config.candidatures_ouvertes && !config.date_reouverture && (
-              <p className="mt-3 text-xs text-muted-foreground">
-                Sans date de réouverture, les visiteurs verront simplement que les candidatures sont fermées.
-              </p>
-            )}
-          </div>
-        )}
-
-        {showConfig && (
-          <div className="mt-4 rounded-xl border bg-card p-5">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2 text-sm font-bold">
-                <Bell className="h-4 w-4 text-primary" />
-                Inscrits à la notification
-                <span className="rounded-full bg-muted px-2 py-0.5 text-xs font-semibold text-muted-foreground">
-                  {subscribers.length}
-                </span>
-              </div>
-              <div className="flex items-center gap-2">
-                {subscribers.length > 0 && (
-                  <button
-                    onClick={sendNotification}
-                    disabled={sendingNewsletter}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-bleu px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-nuit disabled:opacity-50"
-                  >
-                    {sendingNewsletter ? (
-                      <>
-                        <span className="h-3 w-3 animate-spin rounded-full border-2 border-white/30 border-t-white" />
-                        Envoi...
-                      </>
-                    ) : (
-                      <>
-                        <Send className="h-3 w-3" />
-                        Notifier tout le monde
-                      </>
-                    )}
-                  </button>
-                )}
-                <button
-                  onClick={fetchSubscribers}
-                  disabled={subscribersLoading}
-                  className="inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted disabled:opacity-50"
-                >
-                  <RefreshCw className={cn("h-3 w-3", subscribersLoading && "animate-spin")} />
-                </button>
-              </div>
-            </div>
-
-            {newsletterStatus === "success" && (
-              <div className="mt-3 flex items-center gap-2 rounded-lg border border-green-200 bg-green-50 px-3 py-2 text-xs font-medium text-green-700">
-                <CheckCircle2 className="h-3.5 w-3.5" />
-                Notification envoyée à {subscribers.length} adresse{subscribers.length > 1 ? "s" : ""} !
-              </div>
-            )}
-            {newsletterStatus === "error" && (
-              <div className="mt-3 flex items-center gap-2 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs font-medium text-red-700">
-                <XCircle className="h-3.5 w-3.5" />
-                Erreur lors de l&apos;envoi. Vérifiez la clé API Resend.
-              </div>
-            )}
-
-            {subscribers.length === 0 ? (
-              <p className="mt-3 text-xs text-muted-foreground">
-                Aucun inscrit pour le moment. Les visiteurs peuvent s&apos;inscrire depuis la page de candidature quand elle est fermée.
-              </p>
-            ) : (
-              <div className="mt-3 max-h-48 overflow-y-auto rounded-lg border">
-                {subscribers.map((s) => (
-                  <div key={s.id} className="flex items-center justify-between border-b px-3 py-2 last:border-b-0">
-                    <div className="flex items-center gap-2">
-                      <Mail className="h-3.5 w-3.5 text-muted-foreground" />
-                      <span className="text-sm">{s.email}</span>
-                      <span className="text-[11px] text-muted-foreground">
-                        {new Date(s.created_at).toLocaleDateString("fr-FR")}
-                      </span>
-                    </div>
-                    <button
-                      onClick={() => deleteSubscriber(s.id)}
-                      className="rounded p-1 text-muted-foreground transition-colors hover:bg-red-50 hover:text-red-500"
-                    >
-                      <Trash2 className="h-3.5 w-3.5" />
-                    </button>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-        )}
-
-        <div className="mt-6 grid gap-4 sm:grid-cols-4">
+        <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
           <div className="rounded-xl border bg-card p-4">
             <div className="flex items-center gap-2">
               <Clock className="h-4 w-4 text-amber-500" />

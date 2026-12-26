@@ -93,6 +93,7 @@
 
 
 @layer base {
+  .admin *, .admin ::before, .admin ::after { border-color: var(--border); }
   body { overflow-x: clip; margin: 0; font: 400 1rem/1.6 var(--police-texte), sans-serif; color: var(--encre); background: var(--brume); }
   /* titres et paragraphes de l'accueil seulement : les pages en Tailwind (candidature, blog, administration) gardent la remise à zéro */
   .accueil h1, .accueil h2, .accueil h3 { font-family: var(--police-titre), sans-serif; font-weight: 700; line-height: 1.1; margin: 0 0 16px; text-wrap: balance; }

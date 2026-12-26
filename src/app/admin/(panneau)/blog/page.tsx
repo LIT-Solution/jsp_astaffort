@@ -9,8 +9,6 @@ import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 import { cn } from "@/lib/utils";
 import {
-  Flame,
-  LogOut,
   Plus,
   Pencil,
   Trash2,
@@ -23,7 +21,6 @@ import {
   FileText,
   RefreshCw,
   Check,
-  Shield,
 } from "lucide-react";
 
 type ArticleLayout = "classique" | "magazine" | "lateral" | "galerie";
@@ -197,8 +194,8 @@ function ArticleEditor({
   };
 
   return (
-    <div className="min-h-screen bg-muted/30">
-      <header className="sticky top-0 z-40 border-b bg-background">
+    <div>
+      <header className="sticky top-0 z-30 border-b bg-background">
         <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-4 sm:px-6">
           <button
             onClick={onCancel}
@@ -444,48 +441,11 @@ export default function AdminBlogPage() {
   }
 
   return (
-    <div className="min-h-screen bg-muted/30">
-      <header className="sticky top-0 z-40 border-b bg-background">
-        <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-4 sm:px-6">
-          <div className="flex items-center gap-3">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-bleu">
-              <Flame className="h-4 w-4 text-white" />
-            </div>
-            <div>
-              <p className="text-sm font-bold leading-tight">JSP Astaffort</p>
-              <p className="text-[11px] text-muted-foreground">Blog — Administration</p>
-            </div>
-          </div>
-          <div className="flex items-center gap-2">
-            <button
-              onClick={() => router.push("/admin/candidatures")}
-              className="inline-flex items-center gap-2 rounded-lg px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-            >
-              <FileText className="h-3.5 w-3.5" />
-              Candidatures
-            </button>
-            <button
-              onClick={() => router.push("/admin/rgpd")}
-              className="inline-flex items-center gap-2 rounded-lg px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-            >
-              <Shield className="h-3.5 w-3.5" />
-              RGPD
-            </button>
-            <button
-              onClick={async () => { await supabase.auth.signOut(); router.push("/admin"); }}
-              className="inline-flex items-center gap-2 rounded-lg px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-            >
-              <LogOut className="h-3.5 w-3.5" />
-              Déconnexion
-            </button>
-          </div>
-        </div>
-      </header>
-
-      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+    <div>
+      <div className="mx-auto max-w-6xl px-4 py-8 sm:px-8">
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="font-heading text-3xl font-bold uppercase tracking-wide">Blog</h1>
+            <h1 className="font-heading text-3xl font-semibold">Blog</h1>
             <p className="mt-1 text-sm text-muted-foreground">
               {articles.length} article{articles.length !== 1 ? "s" : ""}
             </p>
